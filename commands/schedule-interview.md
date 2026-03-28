@@ -91,43 +91,47 @@ After messaging the HM, **automatically poll** the Slack DM for their response. 
 6. If HM provides fewer than 4 panelists, ask the recruiter if they want to proceed or add more
 7. **Immediately proceed** to Step 5 once the panel is confirmed — do not wait for the recruiter to say "go"
 
-### Step 5: Find 4-Hour A4A Blocks
+### Step 5: Find 4-Hour A4A Blocks and Initiate Group Coordination
 
 Use `gcal_find_meeting_times` with ALL panelist email addresses to find **240-minute contiguous blocks** within business hours (9am-5pm) over the next 5-10 business days.
 
-**If blocks are found:** Present 2-3 options to the recruiter. Proceed to Step 7.
+**Regardless of whether blocks are found, ALWAYS create a shared Slack Canvas and send cross-tagged DMs to all panelists.** Group coordination is the default — never use isolated 1:1 DMs.
+
+**If blocks are found:** Create the Canvas showing the available options, message all panelists (cross-tagged) asking them to confirm one of the proposed times, and present the options to the recruiter.
 
 **If NO blocks are found (common scenario):** Proceed to Step 6 — Calendar Availability Resolution.
 
 ### Step 6: Calendar Availability Resolution (Conflict Path)
 
-This step fires when no contiguous 4-hour block exists across all panelists.
+This step fires when no contiguous 4-hour block exists across all panelists. **Always use group coordination — never 1:1 DMs for availability.**
 
 1. **Find closest-fit slots.** Search for shorter overlaps to identify which days have the most coverage and which panelist(s) have conflicts.
 
-2. **Create a group Slack channel or group DM** with ALL panelists (not individual 1:1 DMs). This makes coordination visible to everyone and reduces back-and-forth. Send a single message to the group that:
-   - Names the candidate's role and the proposed date range
-   - Includes the full A4A day schedule format (1hr showcase + 4x30min sessions)
-   - Shows which days have the most overlap and where conflicts exist
-   - Asks each panelist to respond with their availability for the target window
-   - Offers three resolution paths for conflicts:
-     1. **Flex** — Reschedule their conflicting meeting to attend their assigned slot
-     2. **Swap** — Trade time slots with another panelist if a different slot works better
-     3. **Decline** — Step aside so a backup panelist can take their place (no pressure)
-   - Includes a response deadline (e.g., "by EOD tomorrow")
-   - Keeps tone collaborative, not demanding
+2. **Create a shared Slack Canvas** via `slack_create_canvas` as the coordination hub for this interview. The canvas should include:
+   - Candidate name, role title, and interview format (A4A day structure)
+   - Panel roster with each panelist's dimension and status
+   - Calendar findings (which dates have partial overlap, where conflicts are)
+   - Availability request with flex/swap/decline options
+   - Response deadline
+   - A "Confirmed Schedule" section to be updated once locked
 
-3. **Auto-poll the group chat** for responses. Do NOT wait for the recruiter to relay answers. Read the channel and process each panelist's reply as it comes in.
+3. **Send cross-tagged Slack DMs** to each panelist. Each message must:
+   - @mention ALL other panelists so everyone sees the full panel
+   - Link to the shared Canvas so all coordination is visible in one place
+   - Include the availability request with flex/swap/decline paths
+   - Include the response deadline
+   - This approach ensures panelists know who else is on the panel and can coordinate swaps directly
 
-4. **If panelist wants to swap:** Tag the proposed swap partner in the group chat asking if they're willing to trade slots. If swap partner agrees, update schedule. If not, circle back with remaining options.
+4. **Auto-poll each panelist's DM channel** for responses. Do NOT wait for the recruiter to relay answers. Use `slack_read_channel` on each panelist's DM channel and check for new messages after your outreach timestamp.
 
-5. **If panelist can flex:** Confirm the schedule is locked and notify the recruiter.
+5. **When a response comes in:**
+   - Update the Slack Canvas with the panelist's availability/decision via `slack_update_canvas`
+   - If they want to **swap**: message the swap partner tagging both panelists
+   - If they can **flex**: update canvas, check if all availability is now confirmed
+   - If they **decline**: notify the recruiter and suggest alternates
+   - Re-run `gcal_find_meeting_times` as new availability data comes in
 
-6. **If panelist declines:** Notify recruiter in the conversation and suggest alternate panelists. Re-run availability.
-
-5. **If panelist declines:** Notify recruiter and suggest alternate panelists. Re-run availability.
-
-6. **If multiple panelists conflict:** Send parallel draft messages and present the recruiter with a decision matrix showing all resolution paths.
+6. **When all panelists have responded:** Update the canvas with the confirmed schedule and proceed to Step 7.
 
 ### Step 7: Confirm with Recruiter and Schedule Candidate
 

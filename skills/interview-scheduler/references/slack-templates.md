@@ -13,17 +13,16 @@ Could you confirm the interview panel for this candidate? For each panelist, ple
 I'll handle all the scheduling from there!
 ```
 
-## 2. Availability & Conflict Resolution (Group Chat — all panelists)
+## 2. Availability & Conflict Resolution (Cross-Tagged DMs + Shared Canvas)
 
-Use a group DM with all panelists, not individual 1:1 messages. This keeps coordination visible.
+**Always use cross-tagged DMs with a shared Canvas** — never isolated 1:1 messages. Each panelist gets a DM that @mentions all other panelists and links to the same shared Canvas. This keeps coordination visible without requiring a group DM (which the Slack MCP cannot create).
+
+**Step 1: Create a Slack Canvas** with all scheduling details (candidate, panel, calendar findings, availability request, deadline). This is the single source of truth.
+
+**Step 2: Send each panelist a DM** using this template (tagging all other panelists):
 
 ```
-Hi team! I'm coordinating the A4A interview for *[Candidate Name]* ([Role Title]). You've all been selected as panelists:
-
-- *[Panelist 1]* — [Dimension] ([Value])
-- *[Panelist 2]* — [Dimension] ([Value])
-- *[Panelist 3]* — [Dimension] ([Value])
-- *[Panelist 4]* — [Dimension] ([Value])
+Hi [Panelist first name]! I'm coordinating the A4A interview for *[Candidate Name]* ([Role Title]). You and [list other panelists as @mentions] have been selected as panelists.
 
 The A4A day is ~3.5 hours: 1hr Portfolio Showcase + break + 4x30min sessions.
 
@@ -34,16 +33,20 @@ The best windows are:
 1. *[Day, Date] [Time]-[Time] PT*
 2. *[Day, Date] [Time]-[Time] PT*
 
-Could each of you confirm which of these work?
+Could you confirm which of these work?
 
 [If no options found:]
-Could each of you share your availability for a 4-hour block (e.g., 9am-1pm or 10am-2pm) over the next 5-10 business days? If you have a conflict on a near-match day, you can:
+Could you share your availability for a *4-hour block* (e.g., 9am-1pm or 10am-2pm PT) over the next 5-10 business days? If you have a conflict on a near-match day:
 1. *Flex* — reschedule your conflict to free up the window
-2. *Swap* — trade session slots with another panelist
+2. *Swap* — trade session slots with [other panelist @mentions]
 3. *Decline* — step aside for a backup (no pressure at all)
+
+All scheduling details are in this shared canvas: [Canvas URL]
 
 Please reply by *[Deadline]*. Thanks!
 ```
+
+**Step 3: Auto-poll** each DM channel for responses. Update the Canvas as responses come in.
 
 ## 3. EABP Request (1:1 DM — for Director+ panelist only)
 
