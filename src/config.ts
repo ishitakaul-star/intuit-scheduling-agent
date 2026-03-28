@@ -12,7 +12,7 @@ export const config = {
     delegatedUser: process.env.GOOGLE_DELEGATED_USER || '',
   },
   app: {
-    port: parseInt(process.env.PORT || '3000', 10),
+    port: parseInt(process.env.PORT || '8767', 10),
     logLevel: process.env.LOG_LEVEL || 'info',
     interviewDurationMinutes: parseInt(process.env.DEFAULT_INTERVIEW_DURATION_MINUTES || '60', 10),
     schedulingWindowDays: parseInt(process.env.SCHEDULING_WINDOW_DAYS || '5', 10),
