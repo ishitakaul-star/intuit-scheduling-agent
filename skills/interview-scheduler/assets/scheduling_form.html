@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Your Interview — __COMPANY_NAME__</title>
+  <style>
+    :root {
+      --primary: #236CFF;
+      --primary-dark: #1a54cc;
+      --bg: #f8f9fb;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --accent: #f0f4ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .header h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .header p { opacity: 0.9; font-size: 0.95rem; }
+
+    .container {
+      max-width: 640px;
+      margin: -1.5rem auto 2rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .day-format {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .day-format .block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-format .block:last-child { border-bottom: none; }
+
+    .block-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-width: 100px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .block-label { font-size: 0.95rem; }
+    .block-duration {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .date-option {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .date-option:hover { border-color: var(--primary); background: var(--accent); }
+    .date-option.selected { border-color: var(--primary); background: var(--accent); }
+
+    .date-option input[type="radio"] { display: none; }
+
+    .radio-circle {
+      width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .date-option.selected .radio-circle {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .radio-circle::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .date-option.selected .radio-circle::after { opacity: 1; }
+
+    .date-info { flex: 1; }
+    .date-day { font-weight: 600; font-size: 1rem; }
+    .date-detail { font-size: 0.85rem; color: var(--text-muted); }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(35, 108, 255, 0.1);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .submit-btn:hover { background: var(--primary-dark); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .success-msg .check {
+      width: 56px; height: 56px;
+      background: var(--success);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .success-msg .check svg { width: 28px; height: 28px; }
+    .success-msg h2 { margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--text-muted); }
+
+    .prep-list { list-style: none; padding: 0; }
+    .prep-list li {
+      padding: 0.4rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+    .prep-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>__ROLE_TITLE__</h1>
+    <p>Assess4Awesome Interview — Select Your Preferred Date</p>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Your Interview Day</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+        The A4A interview takes place over a single day. Here's what to expect:
+      </p>
+      <div class="day-format">
+        <div class="block">
+          <span class="block-time">__SLOT_1_TIME__</span>
+          <span class="block-label">Portfolio Showcase & Craft Demo</span>
+          <span class="block-duration">1 hr</span>
+        </div>
+        <div class="block" style="opacity: 0.5;">
+          <span class="block-time"></span>
+          <span class="block-label" style="font-style: italic;">Break</span>
+          <span class="block-duration">15 min</span>
+        </div>
+        <div class="block">
+          <span class="block-time">__SLOT_2_TIME__</span>
+          <span class="block-label">Interview Session 1</span>
+          <span class="block-duration">30 min</span>
+        </div>
+        <div class="block" style="opacity: 0.5;">
+          <span class="block-time"></span>
+          <span class="block-label" style="font-style: italic;">Break</span>
+          <span class="block-duration">5 min</span>
+        </div>
+        <div class="block">
+          <span class="block-time">__SLOT_3_TIME__</span>
+          <span class="block-label">Interview Session 2</span>
+          <span class="block-duration">30 min</span>
+        </div>
+        <div class="block" style="opacity: 0.5;">
+          <span class="block-time"></span>
+          <span class="block-label" style="font-style: italic;">Break</span>
+          <span class="block-duration">5 min</span>
+        </div>
+        <div class="block">
+          <span class="block-time">__SLOT_4_TIME__</span>
+          <span class="block-label">Interview Session 3</span>
+          <span class="block-duration">30 min</span>
+        </div>
+        <div class="block" style="opacity: 0.5;">
+          <span class="block-time"></span>
+          <span class="block-label" style="font-style: italic;">Break</span>
+          <span class="block-duration">5 min</span>
+        </div>
+        <div class="block">
+          <span class="block-time">__SLOT_5_TIME__</span>
+          <span class="block-label">Interview Session 4</span>
+          <span class="block-duration">30 min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="selection-card">
+      <h2>Select Your Preferred Date</h2>
+
+      <!-- DATE OPTIONS — Replace these with actual available dates -->
+      __DATE_OPTIONS_HTML__
+
+    </div>
+
+    <div class="card">
+      <h3>How to Prepare</h3>
+      <ul class="prep-list">
+        <li>Prepare a portfolio presentation showcasing your most impactful work (max 30 min)</li>
+        <li>You'll receive a craft demo prompt 24 hours before — plan for a 30-min live demonstration</li>
+        <li>Each interview session focuses on a different skill area — be ready to share specific examples</li>
+        <li>We value concrete outcomes and behavioral examples over theoretical answers</li>
+      </ul>
+    </div>
+
+    <div class="card" id="confirm-card">
+      <h2>Confirm Your Selection</h2>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your.email@example.com">
+      </div>
+      <div class="form-group">
+        <label for="notes">Anything we should know? (optional)</label>
+        <textarea id="notes" placeholder="Dietary restrictions, accessibility needs, timezone preferences, etc."></textarea>
+      </div>
+      <button class="submit-btn" id="submit-btn" disabled onclick="submitSelection()">
+        Confirm Interview Date
+      </button>
+    </div>
+
+    <div class="card success-msg" id="success-card">
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>You're all set!</h2>
+      <p>We've received your selection. Your recruiter will send a calendar invite shortly
+         with Zoom links and the craft demo prompt.</p>
+    </div>
+
+    <div class="footer">
+      <p>__COMPANY_NAME__ Talent Acquisition — Powered by A4A Panel Assistant</p>
+    </div>
+
+  </div>
+
+  <script>
+    let selectedDate = null;
+
+    document.querySelectorAll('.date-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.date-option').forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        option.querySelector('input[type="radio"]').checked = true;
+        selectedDate = option.dataset.date;
+        checkForm();
+      });
+    });
+
+    function checkForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      document.getElementById('submit-btn').disabled = !(selectedDate && name && email);
+    }
+
+    document.getElementById('name').addEventListener('input', checkForm);
+    document.getElementById('email').addEventListener('input', checkForm);
+
+    function submitSelection() {
+      const data = {
+        date: selectedDate,
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+        role: '__ROLE_TITLE__',
+        timestamp: new Date().toISOString()
+      };
+
+      // In production, this would POST to an endpoint.
+      // For now, log and show success.
+      console.log('Interview selection:', JSON.stringify(data, null, 2));
+
+      document.getElementById('selection-card').style.display = 'none';
+      document.getElementById('confirm-card').style.display = 'none';
+      document.getElementById('success-card').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
