@@ -76,18 +76,20 @@ Send a Slack DM to the hiring manager requesting a 4-person panel covering all A
 >
 > I'll handle all the scheduling from there!
 
-### Step 4: Wait for Panel Response and Validate
+### Step 4: Auto-Poll for Panel Response and Validate
 
-Tell the recruiter you've messaged the HM. When the panel info comes back:
+After messaging the HM, **automatically poll** the Slack DM for their response. Do NOT wait for the recruiter to prompt you or paste the response:
 
-1. **Parse** each panelist: name, focus area, seniority level
-2. **Look up** each panelist on Slack via `slack_search_users` — get Slack ID and email
-3. **Validate the panel** against A4A criteria:
+1. **Read the DM channel** (not the thread — HMs often reply as new messages) using `slack_read_channel` every pass
+2. **Parse** the HM's response for panelist names, focus areas, seniority levels
+3. **Look up** each panelist on Slack via `slack_search_users` — get Slack ID and email
+4. **Validate the panel** against A4A criteria:
    - All 4 craft dimensions covered?
    - Interviewers at or above the role's level?
    - Note any diversity considerations
-4. **Flag gaps** to the recruiter if dimensions are missing or panel is incomplete
-5. If HM provides fewer than 4 panelists, ask if they want to proceed with a smaller panel or add more
+5. **Flag gaps** to the recruiter if dimensions are missing or panel is incomplete
+6. If HM provides fewer than 4 panelists, ask the recruiter if they want to proceed or add more
+7. **Immediately proceed** to Step 5 once the panel is confirmed — do not wait for the recruiter to say "go"
 
 ### Step 5: Find 4-Hour A4A Blocks
 
@@ -103,19 +105,25 @@ This step fires when no contiguous 4-hour block exists across all panelists.
 
 1. **Find closest-fit slots.** Search for shorter overlaps to identify which days have the most coverage and which panelist(s) have conflicts.
 
-2. **For each conflicting panelist**, draft a Slack message (via `slack_send_message_draft`) that:
-   - Names the candidate's role, the proposed date/time, and their specific conflict
-   - Includes the full A4A day schedule with all panelist names and slots
-   - Offers three resolution paths:
+2. **Create a group Slack channel or group DM** with ALL panelists (not individual 1:1 DMs). This makes coordination visible to everyone and reduces back-and-forth. Send a single message to the group that:
+   - Names the candidate's role and the proposed date range
+   - Includes the full A4A day schedule format (1hr showcase + 4x30min sessions)
+   - Shows which days have the most overlap and where conflicts exist
+   - Asks each panelist to respond with their availability for the target window
+   - Offers three resolution paths for conflicts:
      1. **Flex** — Reschedule their conflicting meeting to attend their assigned slot
      2. **Swap** — Trade time slots with another panelist if a different slot works better
      3. **Decline** — Step aside so a backup panelist can take their place (no pressure)
    - Includes a response deadline (e.g., "by EOD tomorrow")
    - Keeps tone collaborative, not demanding
 
-3. **If panelist wants to swap:** Draft a Slack message to the proposed swap partner asking if they're willing to trade slots. If swap partner agrees, update schedule. If not, circle back with remaining options.
+3. **Auto-poll the group chat** for responses. Do NOT wait for the recruiter to relay answers. Read the channel and process each panelist's reply as it comes in.
 
-4. **If panelist can flex:** Confirm the schedule is locked and notify the recruiter.
+4. **If panelist wants to swap:** Tag the proposed swap partner in the group chat asking if they're willing to trade slots. If swap partner agrees, update schedule. If not, circle back with remaining options.
+
+5. **If panelist can flex:** Confirm the schedule is locked and notify the recruiter.
+
+6. **If panelist declines:** Notify recruiter in the conversation and suggest alternate panelists. Re-run availability.
 
 5. **If panelist declines:** Notify recruiter and suggest alternate panelists. Re-run availability.
 

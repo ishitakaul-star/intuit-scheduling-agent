@@ -13,22 +13,46 @@ Could you confirm the interview panel for this candidate? For each panelist, ple
 I'll handle all the scheduling from there!
 ```
 
-## 2. Availability Request (to Panelist — direct)
+## 2. Availability & Conflict Resolution (Group Chat — all panelists)
+
+Use a group DM with all panelists, not individual 1:1 messages. This keeps coordination visible.
 
 ```
-Hi [Panelist first name]! I'm coordinating an interview panel for *[Candidate Name]* ([Role Title]). You've been selected for the *[Focus Area]* portion.
+Hi team! I'm coordinating the A4A interview for *[Candidate Name]* ([Role Title]). You've all been selected as panelists:
 
-Could you share your availability over the next 5 business days for a [Duration]-minute interview? Specific windows work best (e.g., "Tue 10am-12pm, Wed 2-4pm PT").
+- *[Panelist 1]* — [Dimension] ([Value])
+- *[Panelist 2]* — [Dimension] ([Value])
+- *[Panelist 3]* — [Dimension] ([Value])
+- *[Panelist 4]* — [Dimension] ([Value])
 
-I'll find the best overlap across all panelists. Thanks!
+The A4A day is ~3.5 hours: 1hr Portfolio Showcase + break + 4x30min sessions.
+
+I checked calendars for [Date Range] and [found X options / couldn't find a 4-hour block where everyone is free].
+
+[If options found:]
+The best windows are:
+1. *[Day, Date] [Time]-[Time] PT*
+2. *[Day, Date] [Time]-[Time] PT*
+
+Could each of you confirm which of these work?
+
+[If no options found:]
+Could each of you share your availability for a 4-hour block (e.g., 9am-1pm or 10am-2pm) over the next 5-10 business days? If you have a conflict on a near-match day, you can:
+1. *Flex* — reschedule your conflict to free up the window
+2. *Swap* — trade session slots with another panelist
+3. *Decline* — step aside for a backup (no pressure at all)
+
+Please reply by *[Deadline]*. Thanks!
 ```
 
-## 3. Availability Request (to EABP — for Director+ panelist)
+## 3. EABP Request (1:1 DM — for Director+ panelist only)
+
+Only use 1:1 DMs when routing through an EABP for a Director+ panelist.
 
 ```
-Hi [EABP first name]! I'm coordinating an interview for *[Candidate Name]* ([Role Title]). *[Leader Name]* has been selected as a panelist for the *[Focus Area]* portion.
+Hi [EABP first name]! I'm coordinating an A4A interview for *[Candidate Name]* ([Role Title]). *[Leader Name]* has been selected as a panelist for the *[Focus Area]* portion.
 
-Could you share [Leader first name]'s availability over the next 5 business days for a [Duration]-minute interview? Specific windows work best.
+Could you share [Leader first name]'s availability for a 4-hour block over the next 5-10 business days?
 
 Thanks so much!
 ```
