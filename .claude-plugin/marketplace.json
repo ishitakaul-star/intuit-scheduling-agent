@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "intuit-scheduling-agent",
+  "description": "Intuit A4A Interview Scheduling Agent — orchestrates panel confirmation, calendar resolution, and booking via Slack and Google Calendar",
+  "owner": {
+    "name": "Ishita Kaul",
+    "email": "ishita_kaul@intuit.com"
+  },
+  "plugins": [
+    {
+      "name": "intuit-scheduling-agent",
+      "description": "A4A interview scheduling agent — Slacks the HM, assembles panel, resolves calendar conflicts, and books the full interview day",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ishita Kaul",
+        "email": "ishita_kaul@intuit.com"
+      },
+      "source": ".",
+      "category": "productivity"
+    }
+  ]
+}

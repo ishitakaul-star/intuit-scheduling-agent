@@ -1,8 +1,9 @@
 {
   "name": "intuit-scheduling-agent",
   "version": "1.0.0",
-  "description": "Agentic interview scheduling agent for Intuit Talent Acquisition. Orchestrates the full A4A scheduling lifecycle: panel confirmation via Slack, calendar availability resolution, meeting booking, and rescheduling — replacing manual coordinator workflows with AI-driven orchestration.",
+  "description": "A4A interview scheduling agent for Intuit TA. Orchestrates panel confirmation, calendar resolution, booking, and rescheduling via Slack and Google Calendar MCP integrations.",
   "author": {
-    "name": "Ishita Kaul"
+    "name": "Ishita Kaul",
+    "role": "Group Manager, Product Management"
   }
 }
